@@ -11,6 +11,20 @@ COPY . /usr/share/nginx/html/
 RUN rm -f /usr/share/nginx/html/Dockerfile \
           /usr/share/nginx/html/.dockerignore \
           /usr/share/nginx/html/nginx.conf \
-          /usr/share/nginx/html/README.md
+          /usr/share/nginx/html/README.md \
+ && rm -rf /usr/share/nginx/html/ob-imprint
+
+# Impressum: Der Text kommt vom Master-Impressum auf onlinebuilders.biz und wird
+# hier nicht gepflegt. Beim Build entsteht die Startfassung von /impressum; ist
+# onlinebuilders.biz dabei nicht erreichbar oder die Antwort unbrauchbar, bricht
+# der Build ab, damit nie ein Image ohne Impressum entsteht. Im laufenden
+# Container holt 40-ob-imprint-refresh.sh den Text alle 24 Stunden neu.
+# OB_IMPRINT_SOURCE_URL ist ein Testschalter und in Produktion nicht gesetzt.
+COPY ob-imprint/ob-imprint.sh ob-imprint/impressum.template.html /opt/ob-imprint/
+COPY ob-imprint/40-ob-imprint-refresh.sh /docker-entrypoint.d/
+ENV OB_IMPRINT_OUTPUT=/usr/share/nginx/html/impressum.html
+ARG OB_IMPRINT_SOURCE_URL
+RUN chmod 755 /opt/ob-imprint/ob-imprint.sh /docker-entrypoint.d/40-ob-imprint-refresh.sh \
+ && /opt/ob-imprint/ob-imprint.sh build
 
 EXPOSE 80

@@ -65,6 +65,18 @@ footer nav a:hover{color:#fff;text-decoration:underline}
 .legal h3{font-size:15px;margin:34px 0 8px;font-weight:600}
 .legal p{color:var(--muted);margin:8px 0 0}
 .legal .addr{color:var(--fg);line-height:1.8}
+/* Master-Impressum: das Fragment von onlinebuilders.biz bringt Ueberschriften
+   ab h2 mit. Auf der Impressum-Seite sehen sie aus wie die h3 der anderen
+   Rechtsseiten, nicht wie die kleinen Abschnittsmarken der Startseite. */
+.ob-imprint{overflow-wrap:break-word}
+.ob-imprint h2{font-size:15px;letter-spacing:0;text-transform:none;color:var(--fg);margin:34px 0 8px;font-weight:600}
+.ob-imprint address{font-style:normal;color:var(--fg);line-height:1.8}
+.ob-imprint address p{color:inherit;margin:0}
+.ob-imprint .ob-imprint__note{color:var(--fg);margin-top:34px}
+.ob-imprint .ob-imprint__small{color:var(--subtle);font-size:14px;margin-top:34px}
+/* Eigene Angaben des Projekts unter dem Master-Impressum. */
+.legal-project{margin:48px 0 0;border-top:1px solid var(--border);padding-top:34px}
+.legal-project h2{margin:0}
 .todo{
   border:1px solid var(--border-strong);background:var(--surface);border-radius:12px;
   padding:14px 16px;margin:14px 0 0;color:var(--muted);font-size:14px

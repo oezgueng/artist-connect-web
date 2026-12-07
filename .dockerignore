@@ -3,3 +3,6 @@
 _preview.html
 _dbg.html
 *.md
+impressum.html
+.impressum.html.*
+.gitignore

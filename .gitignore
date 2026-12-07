@@ -1,0 +1,5 @@
+# Entsteht aus ob-imprint/impressum.template.html und dem Master-Impressum
+# (sh ob-imprint/ob-imprint.sh build). Nicht einchecken: die Firmenangaben
+# werden nur auf onlinebuilders.biz gepflegt.
+/impressum.html
+/.impressum.html.*
